@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DeepShare · 信息导航</title>
+<title>Sharediyi · 信息导航</title>
 <style>
   :root {
     --bg: #fdf6ee;
@@ -13,7 +13,6 @@
     --primary: #e07b39;
     --primary-deep: #c95d1e;
     --primary-soft: #fbe0c8;
-    --accent: #b4531f;
     --text: #4a3527;
     --text-light: #8a6f5c;
     --border: #f0dcc5;
@@ -23,77 +22,123 @@
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
+  html { scroll-behavior: smooth; }
+
   body {
     font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif;
     background: linear-gradient(160deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 45%, var(--bg) 100%);
     min-height: 100vh;
     color: var(--text);
-    padding: 48px 20px 80px;
   }
 
-  .container { max-width: 860px; margin: 0 auto; }
+  /* ── 顶部吸顶导航 ─────────────────────────── */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(253, 246, 238, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
 
-  header { text-align: center; margin-bottom: 44px; }
+  .header-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
 
-  .logo-badge {
-    display: inline-flex;
+  .brand {
+    display: flex;
     align-items: center;
     gap: 10px;
-    background: linear-gradient(135deg, #f5a04f, #e07b39);
-    color: #fff;
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    padding: 8px 22px;
-    border-radius: 999px;
-    box-shadow: 0 3px 12px rgba(224, 123, 57, 0.35);
-    margin-bottom: 18px;
+    text-decoration: none;
+    color: inherit;
+    flex-shrink: 0;
   }
 
-  .logo-badge svg { display: block; }
+  .brand img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 8px rgba(200, 120, 50, 0.25);
+  }
 
-  h1 {
-    font-size: 34px;
+  .brand-name { font-size: 16px; font-weight: 700; line-height: 1.2; }
+  .brand-sub { font-size: 11.5px; color: var(--text-light); }
+
+  .top-nav {
+    margin-left: auto;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .top-nav::-webkit-scrollbar { display: none; }
+
+  .top-nav a {
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    color: var(--text-light);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .top-nav a:hover { background: #fff3e4; color: var(--primary-deep); }
+  .top-nav a.active { background: var(--primary); color: #fff; }
+
+  /* ── 内容区 ─────────────────────────────── */
+  main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 34px 20px 40px;
+  }
+
+  .hero { text-align: center; padding: 8px 0 36px; }
+
+  .hero h1 {
+    font-size: 32px;
     font-weight: 700;
     background: linear-gradient(120deg, #c95d1e, #e79a52);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    margin-bottom: 10px;
   }
 
-  header p { color: var(--text-light); font-size: 15px; }
+  .hero p { color: var(--text-light); font-size: 14.5px; margin-top: 10px; }
 
-  /* 模块卡片 */
-  .module {
+  .section {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 16px;
     box-shadow: var(--shadow);
+    padding: 22px 24px;
     margin-bottom: 22px;
-    overflow: hidden;
-    transition: box-shadow 0.25s ease;
+    scroll-margin-top: 86px;
   }
 
-  .module:hover { box-shadow: var(--shadow-hover); }
-
-  .module-header {
+  .section-head {
     display: flex;
     align-items: center;
-    gap: 16px;
-    padding: 22px 26px;
-    cursor: pointer;
-    user-select: none;
-    transition: background 0.2s ease;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
   }
 
-  .module-header:hover { background: #fff3e4; }
-
-  .module-icon {
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
+  .section-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
     background: linear-gradient(135deg, #f8bd7a, #e07b39);
+    color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -101,26 +146,9 @@
     box-shadow: 0 3px 10px rgba(224, 123, 57, 0.3);
   }
 
-  .module-info { flex: 1; min-width: 0; }
+  .section-head h2 { font-size: 19px; font-weight: 700; }
 
-  .module-title {
-    font-size: 19px;
-    font-weight: 700;
-    color: var(--text);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .module-desc {
-    font-size: 13.5px;
-    color: var(--text-light);
-    margin-top: 5px;
-    line-height: 1.5;
-  }
-
-  .file-count {
-    display: inline-block;
+  .count {
     background: var(--primary-soft);
     color: var(--primary-deep);
     font-size: 12px;
@@ -129,204 +157,276 @@
     border-radius: 999px;
   }
 
-  .arrow {
-    width: 22px;
-    height: 22px;
-    color: var(--primary);
-    flex-shrink: 0;
-    transition: transform 0.3s ease;
+  .section-desc {
+    margin-left: auto;
+    font-size: 12.5px;
+    color: var(--text-light);
   }
 
-  .module.open .arrow { transform: rotate(90deg); }
-
-  /* 文件列表 */
-  .file-list {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.35s ease;
-    border-top: 0 solid transparent;
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 10px;
   }
 
-  .module.open .file-list { max-height: 1200px; }
-
-  .file-list-inner {
-    padding: 10px 26px 18px;
-    background: linear-gradient(180deg, #fff8ef, #fdf3e6);
-  }
-
-  .file-item {
+  .item {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 12px 16px;
-    margin: 6px 0;
+    gap: 10px;
+    padding: 12px 14px;
     background: #fff;
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 12px;
     text-decoration: none;
     color: var(--text);
-    font-size: 14.5px;
     transition: all 0.18s ease;
   }
 
-  .file-item:hover {
+  .item:hover {
     border-color: #eeb384;
-    background: #fffaf4;
-    transform: translateX(4px);
     box-shadow: 0 3px 12px rgba(224, 123, 57, 0.14);
+    transform: translateY(-2px);
   }
 
-  .file-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    background: #fdf1e3;
-    border: 1px solid #f3ddc2;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .bullet {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary-soft);
+    border: 1px solid #eebc95;
     flex-shrink: 0;
-    color: var(--primary-deep);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
   }
 
-  .file-name {
-    flex: 1;
-    min-width: 0;
+  .item-body { flex: 1; min-width: 0; }
+
+  .item-name {
+    display: block;
+    font-size: 14.5px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  .file-path {
+  .item-desc {
+    display: block;
     font-size: 12px;
-    color: #c2a48c;
-    flex-shrink: 0;
-    max-width: 260px;
+    color: var(--text-light);
+    margin-top: 2px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  .item svg { color: #c2a48c; flex-shrink: 0; }
+
+  .item.pending {
+    border-style: dashed;
+    background: transparent;
+    color: var(--text-light);
+    cursor: default;
+  }
+
+  .item.pending:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: var(--border);
+  }
+
+  .tag {
+    font-size: 11px;
+    background: #f5e7d7;
+    color: #a98262;
+    padding: 2px 8px;
+    border-radius: 999px;
+    flex-shrink: 0;
   }
 
   footer {
     text-align: center;
-    margin-top: 52px;
+    padding: 30px 20px 60px;
     color: #c2a48c;
     font-size: 13px;
   }
 
-  /* 移动端适配 */
-  @media (max-width: 600px) {
-    body { padding: 32px 14px 60px; }
-    h1 { font-size: 26px; }
-    .module-header { padding: 18px 18px; gap: 12px; }
-    .module-icon { width: 44px; height: 44px; }
-    .file-path { display: none; }
-    .file-list-inner { padding: 8px 18px 14px; }
+  @media (max-width: 720px) {
+    .header-inner { flex-wrap: wrap; gap: 10px; padding: 10px 14px; }
+    .top-nav { width: 100%; margin-left: 0; }
+    .top-nav a { padding: 6px 12px; font-size: 13px; }
+    main { padding: 24px 14px 30px; }
+    .hero h1 { font-size: 25px; }
+    .section { padding: 18px 16px; scroll-margin-top: 116px; }
+    .section-desc { width: 100%; margin-left: 0; }
+    .grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
-<div class="container">
-  <header>
-    <div class="logo-badge">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="10"></circle>
-        <path d="M2 12h20"></path>
-        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-      </svg>
-      DEEPSHARE
-    </div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top">
+      <img src="images/logo_600x600.jpg" alt="Sharediyi Logo">
+      <div>
+        <div class="brand-name">Sharediyi</div>
+        <div class="brand-sub">信息导航中心</div>
+      </div>
+    </a>
+    <nav class="top-nav" id="topNav" aria-label="板块导航"></nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
     <h1>信息导航中心</h1>
-    <p>知识模块索引 · 点击模块展开文件列表</p>
-  </header>
+    <p>指南 · AI 案例 · 常用网址 · 工具 · 开发 · 其他</p>
+  </section>
 
-  <main id="modules"></main>
+  <div id="sections"></div>
+</main>
 
-  <footer>DeepShare · 部署于 GitHub Pages</footer>
-</div>
+<footer>Sharediyi · javaleader@163.com</footer>
 
 <script>
 /**
- * 模块配置 —— 后续新增模块只需在数组里追加一项即可
- * path 使用相对路径（相对于本页面所在目录），可直接部署到 github.io
+ * 板块配置 —— 新增板块：追加一个对象；新增条目：在该板块 items 里追加一项。
+ * url 为空表示"待补充"，会渲染为不可点击的占位项。
  */
-const MODULES = [
+const SECTIONS = [
   {
-    name: "DeepSeek Harness",
-    desc: "AI 编程助手系列教程：安装、命令、工作模式与项目实战",
-    files: [
-      { name: "DeepSeek Harness 安装指南", path: "deepseek_harness/DeepSeek Harness 安装指南.html" },
-      { name: "第二课：工作目录、API Key 与界面熟悉", path: "deepseek_harness/DeepSeek Harness 第二课：工作目录、API Key 与界面熟悉.html" },
-      { name: "第三节：四种工作模式与三种权限", path: "deepseek_harness/DeepSeek Harness 第三节：四种工作模式与三种权限.html" },
-      { name: "第四课：常用命令", path: "deepseek_harness/DeepSeek Harness 第四课：常用命令.html" },
-      { name: "第五课：插件系统和自定义插件", path: "deepseek_harness/DeepSeek Harness 第五课：插件系统和自定义插件 (2).html" },
-      { name: "第六课：个人博客项目实战", path: "deepseek_harness/DeepSeek_Harness 第六课：个人博客项目实战.html" }
+    id: "guides",
+    name: "指南",
+    desc: "人生、职业与技术成长路线",
+    items: [
+      { name: "高性价比人生指南", url: "" },
+      { name: "更多指南", desc: "持续补充", url: "" }
+    ]
+  },
+  {
+    id: "cases",
+    name: "AI 案例",
+    desc: "AI 落地的实用案例",
+    items: [
+      { name: "青岛旅游规划 · 高德地图生成", desc: "AI 规划路线并生成地图", url: "app/qingdao_travel.html" },
+      { name: "更多案例", desc: "持续补充", url: "" }
+    ]
+  },
+  {
+    id: "urls",
+    name: "常用网址",
+    desc: "高频站点收藏",
+    items: [
+      { name: "GitHub", desc: "github.com", url: "https://github.com" },
+      { name: "AIBase", desc: "aibase.com", url: "https://www.aibase.com" },
+      { name: "更多站点", desc: "持续补充", url: "" }
+    ]
+  },
+  {
+    id: "tools",
+    name: "工具",
+    desc: "顺手好用的效率工具",
+    items: [
+      { name: "Chatterfly 输入法", desc: "AI 语音输入", url: "" },
+      { name: "更多工具", desc: "持续补充", url: "" }
+    ]
+  },
+  {
+    id: "dev",
+    name: "开发",
+    desc: "开发相关的资源",
+    items: [
+      { name: "DeepSeek Harness", desc: "DeepSeek Harness 指导手册", url: "dev/deepseek_harness/DeepSeek Harness 第四课：常用命令.html" },
+      { name: "更多开发资源", desc: "持续补充", url: "" }
+    ]
+  },
+  {
+    id: "misc",
+    name: "其他",
+    desc: "未分类内容",
+    items: [
+      { name: "未分类收藏", desc: "持续补充", url: "" }
     ]
   }
-  /* 新模块示例（同时在 build.py 的 DIRS 中追加目录，链接指向生成的 .html）：
-  ,{
-    name: "模块名称",
-    desc: "模块简介",
-    files: [
-      { name: "文件显示名", path: "folder/文件名.html" }
-    ]
-  }
-  */
 ];
+
+const ICONS = {
+  guides: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>',
+  cases: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 15l.9 2.4L22 18.3l-2.1.9L19 21l-.9-1.8L16 18.3l2.1-.9z"></path></svg>',
+  urls: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"></path><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"></path></svg>',
+  tools: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5l-1.4 1.4a4 4 0 0 1-5-5z"></path><path d="M14.7 6.3L4 17v3h3L17.7 9.3"></path></svg>',
+  misc: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>'
+};
+
+const EXT_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg>';
+const INNER_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>';
 
 function esc(s) {
   const d = document.createElement("div");
-  d.textContent = s;
+  d.textContent = s == null ? "" : String(s);
   return d.innerHTML;
 }
 
-const container = document.getElementById("modules");
+function itemHTML(it) {
+  if (!it.url) {
+    return `
+      <div class="item pending">
+        <span class="bullet"></span>
+        <span class="item-body">
+          <span class="item-name">${esc(it.name)}</span>
+          ${it.desc ? `<span class="item-desc">${esc(it.desc)}</span>` : ""}
+        </span>
+        <span class="tag">待补充</span>
+      </div>`;
+  }
+  const external = /^https?:\/\//.test(it.url);
+  return `
+    <a class="item" href="${esc(it.url)}"${external ? ' target="_blank" rel="noopener"' : ""}>
+      <span class="bullet"></span>
+      <span class="item-body">
+        <span class="item-name">${esc(it.name)}</span>
+        ${it.desc ? `<span class="item-desc">${esc(it.desc)}</span>` : ""}
+      </span>
+      ${external ? EXT_ICON : INNER_ICON}
+    </a>`;
+}
 
-MODULES.forEach(mod => {
+const nav = document.getElementById("topNav");
+const wrap = document.getElementById("sections");
+
+SECTIONS.forEach(sec => {
+  const navLink = document.createElement("a");
+  navLink.href = "#" + sec.id;
+  navLink.textContent = sec.name;
+  nav.appendChild(navLink);
+
   const el = document.createElement("section");
-  el.className = "module";
+  el.className = "section";
+  el.id = sec.id;
   el.innerHTML = `
-    <div class="module-header" role="button" tabindex="0" aria-expanded="false">
-      <div class="module-icon">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-        </svg>
-      </div>
-      <div class="module-info">
-        <div class="module-title">${esc(mod.name)} <span class="file-count">${mod.files.length} 篇</span></div>
-        <div class="module-desc">${esc(mod.desc || "")}</div>
-      </div>
-      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="9 18 15 12 9 6"></polyline>
-      </svg>
+    <div class="section-head">
+      <span class="section-icon">${ICONS[sec.id] || ""}</span>
+      <h2>${esc(sec.name)}</h2>
+      <span class="count">${sec.items.length} 项</span>
+      <span class="section-desc">${esc(sec.desc || "")}</span>
     </div>
-    <div class="file-list">
-      <div class="file-list-inner">
-        ${mod.files.map(f => `
-          <a class="file-item" href="${esc(f.path)}">
-            <span class="file-icon">MD</span>
-            <span class="file-name">${esc(f.name)}</span>
-            <span class="file-path">${esc(f.path)}</span>
-          </a>`).join("")}
-      </div>
-    </div>
+    <div class="grid">${sec.items.map(itemHTML).join("")}</div>
   `;
+  wrap.appendChild(el);
+});
 
-  const header = el.querySelector(".module-header");
-  const toggle = () => {
-    el.classList.toggle("open");
-    header.setAttribute("aria-expanded", el.classList.contains("open"));
-  };
-  header.addEventListener("click", toggle);
-  header.addEventListener("keydown", e => {
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+/* 滚动时高亮当前板块 */
+const navLinks = Array.from(nav.querySelectorAll("a"));
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    navLinks.forEach(a => {
+      a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id);
+    });
   });
+}, { rootMargin: "-80px 0px -70% 0px", threshold: 0 });
 
-  container.appendChild(el);
+SECTIONS.forEach(sec => {
+  const el = document.getElementById(sec.id);
+  if (el) observer.observe(el);
 });
 </script>
 </body>
