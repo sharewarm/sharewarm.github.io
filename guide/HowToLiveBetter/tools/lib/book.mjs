@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-export const REPO = 'https://xxxxxx/HowToLiveBetter';
-export const SITE = 'https://xxxxxx/HowToLiveBetter/';
+export const REPO = 'https://gitee.com/sharediyi/how-to-live-better';
+export const SITE = 'https://www.sharediyi.com/guide/HowToLiveBetter';
 export const TITLE = '高性价比人生指南';
 export const RELEASE = `${REPO}/releases/download/epub-latest`;
 
